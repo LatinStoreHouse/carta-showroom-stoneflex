@@ -103,6 +103,44 @@
   .fila.enviando .pedir{background:var(--azul-profundo)}
   .fila.enviando .pedir::after{content:"…"}
 
+  /* ----- Selector de cantidad (estilo iOS) ----- */
+  .fila.con{cursor:pointer}
+  .cant{flex:none;display:flex;align-items:center;gap:4px}
+  .cant button{
+    width:36px;height:36px;border-radius:50%;border:0;padding:0;cursor:pointer;
+    display:grid;place-items:center;font:600 22px/1 "Poppins",Arial,sans-serif;
+    background:var(--azul-sf);color:#fff;touch-action:manipulation;transition:transform .1s;
+  }
+  .cant button:active{transform:scale(.9)}
+  .cant .menos{background:var(--niebla);color:var(--azul-sf)}
+  .cant .n{min-width:26px;text-align:center;font-size:17px;font-weight:600}
+  .fila:not(.tiene) .menos,.fila:not(.tiene) .n{display:none}
+  .fila.tiene{background:#F5F8FB}
+  .fila.tiene .icono{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--azul-sf)}
+
+  /* ----- Barra inferior del pedido ----- */
+  .pedido{
+    position:fixed;left:0;right:0;bottom:0;z-index:8;
+    padding:12px 16px calc(14px + var(--safe-b));
+    background:rgba(255,255,255,.82);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    border-top:.5px solid var(--linea);
+    transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.9,.3,1);
+  }
+  .pedido.ver{transform:none}
+  .pedido .in{max-width:600px;margin:0 auto}
+  .pedido .res{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 4px 10px;font-size:13.5px;color:var(--gris-texto)}
+  .pedido .res span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pedido .vaciar{border:0;background:none;color:var(--azul-sf);font:500 13.5px "Poppins",Arial,sans-serif;padding:0;cursor:pointer;flex:none}
+  .enviarPedido{
+    width:100%;border:0;border-radius:16px;cursor:pointer;padding:16px;
+    background:var(--azul-sf);color:#fff;font:600 17px/1.2 "Poppins",Arial,sans-serif;
+    touch-action:manipulation;transition:transform .1s,background-color .15s;
+  }
+  .enviarPedido:active{transform:scale(.98);background:var(--azul-profundo)}
+  .enviarPedido[disabled]{background:var(--azul-profundo);opacity:.8}
+  body.con-pedido main{padding-bottom:calc(150px + var(--safe-b))}
+
   .nota{margin:8px 4px 0;font-size:12.5px;color:var(--gris-texto)}
   footer{text-align:center;font-size:11.5px;color:var(--gris-texto);padding:6px 0 0}
 
@@ -162,6 +200,13 @@
   <footer>Una línea de Latin Store House</footer>
 </main>
 
+<div class="pedido" id="pedido" aria-live="polite">
+  <div class="in">
+    <div class="res"><span id="resumen"></span><button class="vaciar" id="vaciar" type="button">Vaciar</button></div>
+    <button class="enviarPedido" id="enviarPedido" type="button">Enviar pedido</button>
+  </div>
+</div>
+
 <div class="capa" id="capa" role="status" aria-live="assertive">
   <div class="hud">
     <div class="ico" id="capaIco">✅</div>
@@ -187,10 +232,13 @@ const CONFIG = {
   SHOWROOM: "Showroom StoneFlex",
   REINICIO_SEG: 3,
 
+  // Largo máximo de texto que acepta el Apps Script por aviso (si el pedido es más largo, se divide).
+  MAX_TEXTO: 60,
+
   // La carta. Cada sección es una tarjeta; cada item es un botón.
   CARTA: [
     { seccion: "", items: [
-      { nombre: "Llamar", icono: "campana", boton: "" }
+      { nombre: "Llamar", icono: "campana", instantaneo: true }
     ]},
     { seccion: "Café", sub: "Barra de Café Nespresso", items: [
       { nombre: "Café India",       detalle: "Intenso, especiado y con toques de cacao", icono: "cafe" },
@@ -221,6 +269,7 @@ const ICONOS = {
   soda:   '<path d="M6.5 7h11l-1.4 13.2a1 1 0 0 1-1 .8H8.9a1 1 0 0 1-1-.8z"/><path d="M7.2 12h9.6"/><path d="M13 7l2.5-4H18"/>'
 };
 const LAMINA = `<svg class="lamina" viewBox="89 290.8 5 7.4" aria-hidden="true"><path d="M89.25 291.01L92.48 291.20C92.34 291.24 92.62 293.05 93.02 294.25C93.75 296.45 93.31 297.55 93.31 297.55L90.00 297.96C90.00 297.96 90.41 296.57 89.84 294.60C89.32 292.81 89.25 291.01 89.25 291.01Z"/></svg>`;
+const PEDIDO = [];
 const $ = (id) => document.getElementById(id);
 const COLA_KEY = "sf_avisos_pendientes";
 const MODO_DEMO = !CONFIG.ENDPOINT;
@@ -235,36 +284,88 @@ CONFIG.CARTA.forEach((sec, si) => {
   s.innerHTML = (sec.seccion ? `<div class="eyebrow">${LAMINA} ${esc(sec.seccion)}${sec.sub ? ` <span>· ${esc(sec.sub)}</span>` : ""}</div>` : "") + `<div class="tarjeta"></div>`;
   const t = s.querySelector(".tarjeta");
   sec.items.forEach((it) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "fila";
-    b.innerHTML = `<span class="icono${si % 2 ? " p" : ""}"><svg viewBox="0 0 24 24">${ICONOS[it.icono] || ICONOS.cafe}</svg></span>
-      <span class="txt"><b>${esc(it.nombre)}</b>${it.detalle ? `<small>${esc(it.detalle)}</small>` : ""}</span>
-      ${it.boton === "" ? "" : `<span class="pedir">${esc(it.boton || "Pedir")}</span>`}`;
-    b.addEventListener("click", () => enviar(sec.seccion || "Aviso", it.nombre, b));
-    t.appendChild(b);
+    const icono = `<span class="icono${si % 2 ? " p" : ""}"><svg viewBox="0 0 24 24">${ICONOS[it.icono] || ICONOS.cafe}</svg></span>`;
+    const txt = `<span class="txt"><b>${esc(it.nombre)}</b>${it.detalle ? `<small>${esc(it.detalle)}</small>` : ""}</span>`;
+    if (it.instantaneo) {
+      // Botón de un toque: envía de inmediato
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "fila"; b.innerHTML = icono + txt;
+      b.addEventListener("click", () => enviarAhora(sec.seccion || "Aviso", it.nombre));
+      t.appendChild(b);
+      return;
+    }
+    // Producto con cantidad: tocar la fila suma 1
+    const f = document.createElement("div");
+    f.className = "fila con"; f.setAttribute("role", "group"); f.setAttribute("aria-label", it.nombre);
+    f.innerHTML = icono + txt + `<span class="cant">
+      <button type="button" class="menos" aria-label="Quitar ${esc(it.nombre)}">−</button>
+      <span class="n" aria-live="polite">0</span>
+      <button type="button" class="mas" aria-label="Agregar ${esc(it.nombre)}">+</button></span>`;
+    const item = { nombre: it.nombre, n: 0, fila: f };
+    PEDIDO.push(item);
+    f.addEventListener("click", (e) => {
+      if (ocupado) return;
+      const menos = e.target.closest(".menos");
+      cambiar(item, menos ? -1 : +1);
+    });
+    t.appendChild(f);
   });
   carta.appendChild(s);
 });
 
+/* ---------- Pedido (varias unidades y productos) ---------- */
+function cambiar(item, d) {
+  item.n = Math.max(0, Math.min(20, item.n + d));
+  item.fila.querySelector(".n").textContent = item.n;
+  item.fila.classList.toggle("tiene", item.n > 0);
+  navigator.vibrate?.(10);
+  pintarPedido();
+}
+function lineas() { return PEDIDO.filter(i => i.n > 0).map(i => `${i.n}× ${i.nombre}`); }
+function pintarPedido() {
+  const l = lineas(), total = PEDIDO.reduce((a, i) => a + i.n, 0);
+  $("pedido").classList.toggle("ver", total > 0);
+  document.body.classList.toggle("con-pedido", total > 0);
+  $("resumen").textContent = l.join(", ");
+  $("enviarPedido").textContent = `Enviar pedido · ${total}`;
+}
+function vaciarPedido() { PEDIDO.forEach(i => { i.n = 0; i.fila.querySelector(".n").textContent = 0; i.fila.classList.remove("tiene"); }); pintarPedido(); }
+$("vaciar").addEventListener("click", () => { if (!ocupado) vaciarPedido(); });
+$("enviarPedido").addEventListener("click", async () => {
+  const l = lineas(); if (!l.length || ocupado) return;
+  // Divide en partes si el texto supera el máximo que acepta el Apps Script
+  const partes = []; let actual = "";
+  for (const x of l) {
+    const cand = actual ? actual + ", " + x : x;
+    if (cand.length > CONFIG.MAX_TEXTO && actual) { partes.push(actual); actual = x; } else actual = cand;
+  }
+  if (actual) partes.push(actual);
+  await enviar("Pedido", partes, l.join(", "));
+});
+
 /* ---------- Envío en segundo plano ---------- */
-async function enviar(categoria, producto, fila) {
+function enviarAhora(categoria, producto) { return enviar(categoria, [producto], producto); }
+
+async function enviar(categoria, partes, resumen) {
   if (ocupado) return;
   ocupado = true;
   navigator.vibrate?.(25);
   document.activeElement?.blur();
-  setFilas(false); fila.classList.add("enviando");
+  setFilas(false); $("enviarPedido").disabled = true; $("enviarPedido").textContent = "Enviando…";
 
   const cliente = $("cliente").value.trim().slice(0, 40);
-  const aviso = {
-    key: CONFIG.APP_KEY, categoria, producto, cliente, showroom: CONFIG.SHOWROOM,
-    hora: new Date().toISOString(),
-    id: (crypto.randomUUID?.() || String(Date.now() + Math.random()))
-  };
-  let ok = false;
-  try { ok = await post(aviso); } catch {}
-  fila.classList.remove("enviando");
-  if (!ok) encolar(aviso);
-  mostrar(ok, producto, cliente);
+  let todoOk = true;
+  for (const producto of partes) {
+    const aviso = {
+      key: CONFIG.APP_KEY, categoria, producto, cliente, showroom: CONFIG.SHOWROOM,
+      hora: new Date().toISOString(),
+      id: (crypto.randomUUID?.() || String(Date.now() + Math.random()))
+    };
+    let ok = false;
+    try { ok = await post(aviso); } catch {}
+    if (!ok) { encolar(aviso); todoOk = false; }
+  }
+  mostrar(todoOk, resumen, cliente);
 }
 
 async function post(aviso) {
@@ -333,6 +434,7 @@ function reiniciar() {
   clearTimeout(temporizador);
   $("capa").classList.remove("ver");
   $("cliente").value = ""; $("campo").classList.remove("lleno");
+  vaciarPedido(); $("enviarPedido").disabled = false;
   setFilas(true); ocupado = false;
   scrollTo({ top: 0, behavior: "smooth" });
 }

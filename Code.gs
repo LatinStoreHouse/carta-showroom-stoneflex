@@ -34,7 +34,7 @@ function doPost(e) {
     cache.put(minuto, String(usados + 1), 120);
 
     // 3) Armar el mensaje
-    const producto = limpiar(datos.producto, 60) || 'Sin producto';
+    const producto = limpiar(datos.producto, 500) || 'Sin producto';
     const categoria = limpiar(datos.categoria, 40);
     const cliente = limpiar(datos.cliente, 40);
     const showroom = limpiar(datos.showroom, 60) || 'Showroom';
@@ -43,7 +43,9 @@ function doPost(e) {
 
     const texto =
       '🔔 <b>Pedido en ' + html(showroom) + '</b>\n' +
-      (categoria ? html(categoria) + ': ' : 'Pedido: ') + '<b>' + html(producto) + '</b>\n' +
+      (producto.indexOf(', ') > -1
+        ? html(categoria || 'Pedido') + ':\n' + producto.split(', ').map(p => '• <b>' + html(p) + '</b>').join('\n') + '\n'
+        : (categoria ? html(categoria) + ': ' : 'Pedido: ') + '<b>' + html(producto) + '</b>\n') +
       (cliente ? 'Cliente: ' + html(cliente) + '\n' : '') +
       'Hora: ' + hora + (datos.reintento ? ' (enviado con retraso)' : '');
 
