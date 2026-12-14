@@ -143,7 +143,7 @@
 <main>
   <div class="hero">
     <h1>Carta de experiencias</h1>
-    <p>Toca lo que eligió el cliente y servicio recibe el aviso al instante.</p>
+    <p>Toca lo que eligió el cliente.</p>
   </div>
 
   <div class="aviso-demo"><b>Modo demostración.</b> Los avisos aún no se envían. Falta pegar la URL del Apps Script en <code>CONFIG.ENDPOINT</code>.</div>
@@ -165,7 +165,7 @@
 <div class="capa" id="capa" role="status" aria-live="assertive">
   <div class="hud">
     <div class="ico" id="capaIco">✅</div>
-    <h2 id="capaTitulo">Aviso enviado a servicio</h2>
+    <h2 id="capaTitulo">Aviso enviado</h2>
     <p id="capaDetalle"></p>
     <div class="sig">Listo para el siguiente cliente</div>
     <div class="cuenta"></div>
@@ -189,8 +189,8 @@ const CONFIG = {
 
   // La carta. Cada sección es una tarjeta; cada item es un botón.
   CARTA: [
-    { seccion: "Servicio", items: [
-      { nombre: "Que venga alguien", detalle: "Llamar a la persona de servicio, sin pedido", icono: "campana", boton: "Llamar" }
+    { seccion: "", items: [
+      { nombre: "Llamar", icono: "campana", boton: "" }
     ]},
     { seccion: "Café", sub: "Barra de Café Nespresso", items: [
       { nombre: "Café India",       detalle: "Intenso, especiado y con toques de cacao", icono: "cafe" },
@@ -232,15 +232,15 @@ const carta = $("carta");
 CONFIG.CARTA.forEach((sec, si) => {
   const s = document.createElement("section");
   s.className = "seccion";
-  s.innerHTML = `<div class="eyebrow">${LAMINA} ${esc(sec.seccion)}${sec.sub ? ` <span>· ${esc(sec.sub)}</span>` : ""}</div><div class="tarjeta"></div>`;
+  s.innerHTML = (sec.seccion ? `<div class="eyebrow">${LAMINA} ${esc(sec.seccion)}${sec.sub ? ` <span>· ${esc(sec.sub)}</span>` : ""}</div>` : "") + `<div class="tarjeta"></div>`;
   const t = s.querySelector(".tarjeta");
   sec.items.forEach((it) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "fila";
     b.innerHTML = `<span class="icono${si % 2 ? " p" : ""}"><svg viewBox="0 0 24 24">${ICONOS[it.icono] || ICONOS.cafe}</svg></span>
       <span class="txt"><b>${esc(it.nombre)}</b>${it.detalle ? `<small>${esc(it.detalle)}</small>` : ""}</span>
-      <span class="pedir">${esc(it.boton || "Pedir")}</span>`;
-    b.addEventListener("click", () => enviar(sec.seccion, it.nombre, b));
+      ${it.boton === "" ? "" : `<span class="pedir">${esc(it.boton || "Pedir")}</span>`}`;
+    b.addEventListener("click", () => enviar(sec.seccion || "Aviso", it.nombre, b));
     t.appendChild(b);
   });
   carta.appendChild(s);
@@ -318,7 +318,7 @@ function actualizarEstado() {
 /* ---------- Confirmación y reinicio ---------- */
 function mostrar(ok, producto, cliente) {
   $("capaIco").textContent = ok ? "✅" : "⚠️";
-  $("capaTitulo").textContent = ok ? "Aviso enviado a servicio" : "Sin conexión";
+  $("capaTitulo").textContent = ok ? "Aviso enviado" : "Sin conexión";
   $("capaDetalle").textContent = ok
     ? producto + (cliente ? " · " + cliente : "")
     : "Guardamos el pedido de " + producto + ". Se enviará solo cuando vuelva la señal.";
