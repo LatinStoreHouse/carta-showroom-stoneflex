@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StoneFlex · Carta de experiencias</title>
+<meta name="theme-color" content="#EEF1F4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carta SF">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23296088%22/%3E%3Cg%20transform%3D%22translate%2832%2032%29%20scale%285.6%29%20translate%28-91.5%20-294.49%29%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M89.25%20291.01L92.48%20291.20C92.34%20291.24%2092.62%20293.05%2093.02%20294.25C93.75%20296.45%2093.31%20297.55%2093.31%20297.55L90.00%20297.96C90.00%20297.96%2090.41%20296.57%2089.84%20294.60C89.32%20292.81%2089.25%20291.01%2089.25%20291.01Z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Paleta oficial StoneFlex (Manual de marca v2.0) ===== */
+  :root{
+    --azul-noche:#141F2F; --azul-sf:#296088; --azul-profundo:#1F3E59; --azul-medio:#478BBC;
+    --azul-bruma:#94B2C8; --arena:#E5CDA7; --terracota:#A86F48; --niebla:#EEF1F4; --linea:#D5DCE3;
+    --gris-texto:#5B6878;
+    --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:"Poppins",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+    background:var(--niebla);color:var(--azul-noche);
+    -webkit-font-smoothing:antialiased;overscroll-behavior-y:none;
+  }
+
+  /* ----- Barra superior translúcida (estilo iOS) ----- */
+  .barra-sup{
+    position:sticky;top:0;z-index:5;
+    padding:calc(12px + var(--safe-t)) 20px 12px;
+    display:flex;align-items:center;justify-content:space-between;
+    background:rgba(238,241,244,.78);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:.5px solid transparent;transition:border-color .2s;
+  }
+  .barra-sup.borde{border-bottom-color:var(--linea)}
+  .logo{width:124px;height:auto;display:block}   /* mínimo de marca en pantalla: 120 px */
+  .ln{fill:var(--azul-noche)} .lb,.lt{fill:var(--azul-sf)} .lr{stroke:var(--azul-sf)}
+  .estado{
+    display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--azul-profundo);
+    background:#fff;border-radius:999px;padding:5px 11px 5px 9px;box-shadow:0 1px 2px rgba(20,31,47,.06);
+  }
+  .estado i{width:7px;height:7px;border-radius:50%;background:#3FA66B}
+  .estado.off i{background:var(--terracota)} .estado.demo i{background:var(--arena)}
+
+  main{max-width:600px;margin:0 auto;padding:4px 16px calc(28px + var(--safe-b))}
+
+  /* ----- Título grande ----- */
+  .hero{padding:10px 4px 18px}
+  .hero h1{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+  .hero p{margin:6px 0 0;font-size:15px;color:var(--gris-texto)}
+
+  /* ----- Grupos tipo "inset grouped" ----- */
+  .seccion{margin:0 0 22px}
+  .eyebrow{
+    display:flex;align-items:center;gap:8px;margin:0 4px 8px;
+    font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--azul-sf);
+  }
+  .eyebrow .lamina{width:7px;height:11px} .eyebrow .lamina path{fill:var(--azul-sf)}
+  .eyebrow span{color:var(--gris-texto);font-weight:500;text-transform:none;letter-spacing:0}
+  .tarjeta{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(20,31,47,.05),0 8px 24px rgba(20,31,47,.05)}
+
+  .campo{display:flex;align-items:center;gap:12px;padding:6px 16px}
+  .campo svg{flex:none;width:22px;height:22px;stroke:var(--azul-medio)}
+  .campo input{
+    flex:1;min-width:0;border:0;outline:0;background:transparent;
+    font:500 17px/1.3 "Poppins",-apple-system,Arial,sans-serif;color:var(--azul-noche);padding:14px 0;
+  }
+  .campo input::placeholder{color:#8A96A4;font-weight:400}
+  .borrar{border:0;background:var(--linea);color:#fff;width:22px;height:22px;border-radius:50%;font-size:14px;line-height:22px;padding:0;display:none;cursor:pointer}
+  .campo.lleno .borrar{display:block}
+
+  /* ----- Fila de producto ----- */
+  .fila{
+    position:relative;width:100%;border:0;background:#fff;cursor:pointer;text-align:left;
+    display:flex;align-items:center;gap:14px;padding:16px;min-height:84px;
+    font-family:inherit;color:inherit;transition:background-color .12s;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .fila + .fila::before{content:"";position:absolute;top:0;left:76px;right:0;height:.5px;background:var(--linea)}
+  .fila:active{background:#E6ECF2}
+  .fila[disabled]{pointer-events:none}
+  .icono{
+    flex:none;width:46px;height:46px;border-radius:13px;background:var(--azul-sf);
+    display:grid;place-items:center;
+  }
+  .icono.p{background:var(--azul-profundo)}
+  .icono svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .txt{flex:1;min-width:0}
+  .txt b{display:block;font-size:17px;font-weight:600;line-height:1.25}
+  .txt small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--gris-texto)}
+  .pedir{
+    flex:none;background:var(--azul-sf);color:#fff;border-radius:999px;
+    font-size:14px;font-weight:600;padding:8px 16px;transition:transform .1s;
+  }
+  .fila:active .pedir{transform:scale(.94);background:var(--azul-profundo)}
+  .fila.enviando .pedir{background:var(--azul-profundo)}
+  .fila.enviando .pedir::after{content:"…"}
+
+  .nota{margin:8px 4px 0;font-size:12.5px;color:var(--gris-texto)}
+  footer{text-align:center;font-size:11.5px;color:var(--gris-texto);padding:6px 0 0}
+
+  .aviso-demo{display:none;background:var(--arena);color:var(--azul-noche);font-size:13px;line-height:1.4;padding:12px 16px;border-radius:16px;margin:0 0 18px}
+  body.modo-demo .aviso-demo{display:block}
+
+  /* ----- Confirmación: HUD estilo iOS ----- */
+  .capa{
+    position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;
+    background:rgba(20,31,47,.28);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+    opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;
+  }
+  .capa.ver{opacity:1;visibility:visible}
+  .hud{
+    position:relative;overflow:hidden;width:min(320px,100%);background:#fff;border-radius:28px;
+    padding:30px 24px 28px;text-align:center;box-shadow:0 20px 60px rgba(20,31,47,.25);
+    transform:scale(.92);transition:transform .28s cubic-bezier(.2,1.4,.4,1);
+  }
+  .capa.ver .hud{transform:scale(1)}
+  .hud .ico{font-size:56px;line-height:1}
+  .hud h2{margin:14px 0 6px;font-size:21px;font-weight:700;line-height:1.25}
+  .hud p{margin:0;font-size:15px;line-height:1.45;color:var(--gris-texto)}
+  .hud .sig{margin-top:14px;font-size:13px;font-weight:500;color:var(--azul-sf)}
+  .cuenta{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--arena);transform-origin:left;transform:scaleX(0)}
+  .capa.ver .cuenta{animation:cuenta var(--dur,3s) linear forwards}
+  @keyframes cuenta{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:0s!important}}
+</style>
+</head>
+<body>
+<div class="barra-sup" id="barraSup">
+  <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="91.5 225.8 254.3 40.4" role="img" aria-label="StoneFlex"><path class="ln" d="M92.59 265.30L92.59 259.51L117.31 259.51C118.74 259.51 119.97 259.02 121.01 258.08C122.05 257.13 122.58 255.96 122.58 254.58C122.58 253.21 122.07 252.04 121.05 251.09C120.02 250.15 118.78 249.67 117.31 249.67L102.32 249.67C98.42 249.67 95.51 248.09 93.59 244.93C92.66 243.40 92.19 241.77 92.19 240.02C92.19 237.38 93.16 235.11 95.11 233.21C97.07 231.31 99.43 230.36 102.20 230.36L127.38 230.36L127.38 236.00L102.43 236.00C101.23 236.00 100.21 236.39 99.37 237.18C98.52 237.97 98.09 238.93 98.09 240.05C98.09 241.21 98.52 242.18 99.37 242.97C100.21 243.76 101.23 244.15 102.43 244.15L117.67 244.15C122.07 244.15 125.30 245.91 127.38 249.45C128.35 251.09 128.83 252.84 128.83 254.70C128.83 257.83 127.72 260.37 125.50 262.35C123.28 264.33 120.57 265.30 117.37 265.30L92.59 265.30Z"/><path class="ln" d="M131.82 230.36L136.35 230.36L136.35 237.65L146.29 237.65L146.29 241.76L136.35 241.76L136.35 255.38C136.35 255.78 136.49 256.39 136.75 257.18C137.00 257.98 137.25 258.53 137.50 258.85C138.69 260.47 140.80 261.28 143.82 261.28L147.21 261.28L147.21 265.30C147.03 265.30 146.04 265.33 144.28 265.35C142.97 265.37 141.90 265.37 141.07 265.35C139.91 265.26 138.91 265.10 138.09 264.85C136.23 264.37 134.72 263.34 133.56 261.82C132.40 260.29 131.82 258.58 131.82 256.70L131.82 230.36Z"/><path class="ln" d="M163.51 241.07C160.48 241.07 157.90 242.06 155.72 244.03C153.56 246.01 152.47 248.41 152.47 251.24C152.49 254.06 153.60 256.43 155.77 258.35C157.94 260.26 160.52 261.22 163.51 261.22C166.53 261.22 169.13 260.26 171.32 258.35C173.50 256.43 174.61 254.06 174.64 251.24C174.66 248.41 173.58 246.01 171.36 244.03C169.15 242.06 166.53 241.07 163.51 241.07M163.51 265.41C159.29 265.41 155.67 264.05 152.60 261.31C149.55 258.56 148.03 255.21 148.03 251.24C148.03 247.26 149.55 243.88 152.60 241.12C155.67 238.35 159.29 236.96 163.51 236.96C167.75 236.96 171.42 238.35 174.50 241.12C177.58 243.88 179.12 247.26 179.12 251.24C179.12 255.21 177.58 258.56 174.50 261.31C171.42 264.05 167.75 265.41 163.51 265.41Z"/><path class="ln" d="M210.21 249.07L210.21 265.02L205.67 265.02L205.67 249.29C205.67 246.99 204.91 245.05 203.38 243.46C201.84 241.88 199.88 241.07 197.49 241.07C195.10 241.07 193.15 241.87 191.61 243.44C190.09 245.02 189.32 246.97 189.32 249.29L189.32 265.02L184.65 265.02L184.65 237.36L189.32 237.36L189.32 240.24C190.85 239.08 192.18 238.29 193.31 237.85C194.69 237.26 196.22 236.96 197.90 236.96C201.33 236.96 204.24 238.15 206.63 240.52C209.01 242.90 210.21 245.75 210.21 249.07Z"/><path class="ln" d="M240.55 249.07C239.69 243.74 236.25 241.07 230.20 241.07C227.18 241.07 224.57 242.06 222.38 244.03C220.20 246.01 219.12 248.41 219.16 251.24C219.18 254.00 220.21 256.36 222.24 258.31C224.28 260.25 226.73 261.22 229.60 261.22C232.04 261.22 234.36 260.78 236.57 259.89C239.12 258.84 240.75 257.41 241.46 255.61L244.53 258.48C243.28 260.75 241.27 262.49 238.53 263.69C236.03 264.84 233.25 265.41 230.20 265.41C225.93 265.41 222.27 264.05 219.22 261.33C216.19 258.60 214.67 255.24 214.67 251.24C214.67 247.26 216.19 243.88 219.24 241.12C222.30 238.35 225.95 236.96 230.20 236.96C234.78 236.99 238.36 238.00 240.96 239.97C244.04 242.29 245.59 245.91 245.59 250.79C245.59 251.39 245.56 252.00 245.54 252.65L223.56 252.65L223.56 249.11L240.50 249.11L240.55 249.07Z"/><path class="lb" d="M250.69 238.99C250.69 237.15 251.27 235.46 252.43 233.93C253.59 232.42 255.08 231.38 256.94 230.86C257.76 230.62 258.75 230.48 259.91 230.42C260.76 230.36 261.82 230.35 263.10 230.38C264.86 230.43 265.84 230.47 266.02 230.47L266.02 234.42L262.64 234.42C259.67 234.42 257.57 235.20 256.35 236.78C256.11 237.11 255.86 237.67 255.60 238.46C255.34 239.26 255.21 239.86 255.21 240.24L255.21 241.89L265.15 241.89L265.15 246.03L255.21 246.03L255.21 265.29L250.69 265.29L250.69 238.99Z"/><path class="lb" fill-rule="evenodd" d="M268.70 230.36H273.35V265.16H268.70ZZ"/><path class="lb" d="M304.07 249.61C303.22 244.31 299.79 241.65 293.77 241.65C290.76 241.65 288.17 242.64 285.99 244.59C283.82 246.56 282.75 248.95 282.77 251.77C282.81 254.53 283.84 256.88 285.86 258.80C287.87 260.75 290.32 261.71 293.18 261.71C295.61 261.71 297.92 261.27 300.11 260.39C302.67 259.34 304.29 257.91 304.99 256.13L308.04 258.98C306.80 261.25 304.81 262.98 302.07 264.17C299.58 265.32 296.81 265.89 293.77 265.89C289.51 265.89 285.87 264.53 282.85 261.82C279.83 259.12 278.31 255.76 278.31 251.77C278.31 247.82 279.83 244.45 282.87 241.69C285.91 238.94 289.54 237.56 293.77 237.56C298.33 237.59 301.91 238.59 304.50 240.55C307.56 242.87 309.10 246.46 309.10 251.33C309.10 251.91 309.07 252.53 309.05 253.18L287.16 253.18L287.16 249.66L304.03 249.66L304.07 249.61Z"/><path class="lb" d="M335.39 265.43L329.49 265.43L322.76 254.89L316.08 265.43L310.13 265.43L319.87 250.28L310.16 235.16L315.94 235.16L322.73 245.79L329.58 235.16L335.42 235.16L325.74 250.32L335.39 265.43Z"/><circle class="lr" cx="341.67" cy="229.91" r="3.52" fill="none" stroke-width="0.56"/><text class="lt" x="341.66" y="231.4" font-family="Poppins,Arial,sans-serif" font-weight="600" font-size="4.04" text-anchor="middle">R</text></svg>
+  <div class="estado" id="estado" aria-live="polite"><i></i><span>En línea</span></div>
+</div>
+
+<main>
+  <div class="hero">
+    <h1>Carta de experiencias</h1>
+    <p>Toca lo que eligió el cliente y servicio recibe el aviso al instante.</p>
+  </div>
+
+  <div class="aviso-demo"><b>Modo demostración.</b> Los avisos aún no se envían. Falta pegar la URL del Apps Script en <code>CONFIG.ENDPOINT</code>.</div>
+
+  <section class="seccion">
+    <div class="eyebrow"><svg class="lamina" viewBox="89 290.8 5 7.4" aria-hidden="true"><path d="M89.25 291.01L92.48 291.20C92.34 291.24 92.62 293.05 93.02 294.25C93.75 296.45 93.31 297.55 93.31 297.55L90.00 297.96C90.00 297.96 90.41 296.57 89.84 294.60C89.32 292.81 89.25 291.01 89.25 291.01Z"/></svg> Cliente <span>· opcional</span></div>
+    <div class="tarjeta campo" id="campo">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+      <input id="cliente" type="text" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Nombre del cliente o mesa" aria-label="Nombre del cliente (opcional)">
+      <button class="borrar" id="borrar" type="button" aria-label="Borrar nombre">×</button>
+    </div>
+  </section>
+
+  <div id="carta"></div>
+
+  <footer>Una línea de Latin Store House</footer>
+</main>
+
+<div class="capa" id="capa" role="status" aria-live="assertive">
+  <div class="hud">
+    <div class="ico" id="capaIco">✅</div>
+    <h2 id="capaTitulo">Aviso enviado a servicio</h2>
+    <p id="capaDetalle"></p>
+    <div class="sig">Listo para el siguiente cliente</div>
+    <div class="cuenta"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN
+   ===================================================================== */
+const CONFIG = {
+  // URL de la aplicación web de Google Apps Script (termina en /exec).
+  // Vacía = modo demostración (no envía nada).
+  ENDPOINT: "",
+
+  // Debe ser IGUAL a la propiedad APP_KEY del Apps Script.
+  APP_KEY: "sf-ue631clowwAqnTAZZe",
+
+  SHOWROOM: "Showroom StoneFlex",
+  REINICIO_SEG: 3,
+
+  // La carta. Cada sección es una tarjeta; cada item es un botón.
+  CARTA: [
+    { seccion: "Café", sub: "Barra de Café Nespresso", items: [
+      { nombre: "Café India",       detalle: "Intenso, especiado y con toques de cacao", icono: "cafe" },
+      { nombre: "Café de Colombia", detalle: "Suave, frutal y con notas de caramelo",    icono: "cafe" }
+    ]},
+    { seccion: "Aromática", items: [
+      { nombre: "Piedra de Luz", detalle: "Jamaica, canela y naranja", icono: "hoja" }
+    ]},
+    { seccion: "Helado", items: [
+      { nombre: "Piedra sagrada", detalle: "Sal del Himalaya, cardamomo, menta y aceite de oliva", icono: "helado" }
+    ]},
+    { seccion: "Soda Signature", items: [
+      { nombre: "Raj Citrus", detalle: "Cardamomo, jengibre, lima, sirope y soda", icono: "soda" }
+    ]}
+  ]
+};
+/* ===================================================================== */
+
+const ICONOS = {
+  cafe:   '<path d="M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11h1.2a2.4 2.4 0 0 1 0 4.8h-1.6"/><path d="M8.5 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/>',
+  hoja:   '<path d="M5 19c0-8 5.5-14 15-14 0 9.5-6 15-15 14z"/><path d="M5 19l8-8"/>',
+  helado: '<path d="M7.5 10.5h9L12 21z"/><path d="M7.2 10.5a4.8 4.8 0 1 1 9.6 0"/>',
+  soda:   '<path d="M6.5 7h11l-1.4 13.2a1 1 0 0 1-1 .8H8.9a1 1 0 0 1-1-.8z"/><path d="M7.2 12h9.6"/><path d="M13 7l2.5-4H18"/>'
+};
+const LAMINA = `<svg class="lamina" viewBox="89 290.8 5 7.4" aria-hidden="true"><path d="M89.25 291.01L92.48 291.20C92.34 291.24 92.62 293.05 93.02 294.25C93.75 296.45 93.31 297.55 93.31 297.55L90.00 297.96C90.00 297.96 90.41 296.57 89.84 294.60C89.32 292.81 89.25 291.01 89.25 291.01Z"/></svg>`;
+const $ = (id) => document.getElementById(id);
+const COLA_KEY = "sf_avisos_pendientes";
+const MODO_DEMO = !CONFIG.ENDPOINT;
+let ocupado = false, temporizador = null;
+if (MODO_DEMO) document.body.classList.add("modo-demo");
+
+/* ---------- Pintar la carta ---------- */
+const carta = $("carta");
+CONFIG.CARTA.forEach((sec, si) => {
+  const s = document.createElement("section");
+  s.className = "seccion";
+  s.innerHTML = `<div class="eyebrow">${LAMINA} ${esc(sec.seccion)}${sec.sub ? ` <span>· ${esc(sec.sub)}</span>` : ""}</div><div class="tarjeta"></div>`;
+  const t = s.querySelector(".tarjeta");
+  sec.items.forEach((it) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "fila";
+    b.innerHTML = `<span class="icono${si % 2 ? " p" : ""}"><svg viewBox="0 0 24 24">${ICONOS[it.icono] || ICONOS.cafe}</svg></span>
+      <span class="txt"><b>${esc(it.nombre)}</b>${it.detalle ? `<small>${esc(it.detalle)}</small>` : ""}</span>
+      <span class="pedir">Pedir</span>`;
+    b.addEventListener("click", () => enviar(sec.seccion, it.nombre, b));
+    t.appendChild(b);
+  });
+  carta.appendChild(s);
+});
+
+/* ---------- Envío en segundo plano ---------- */
+async function enviar(categoria, producto, fila) {
+  if (ocupado) return;
+  ocupado = true;
+  navigator.vibrate?.(25);
+  document.activeElement?.blur();
+  setFilas(false); fila.classList.add("enviando");
+
+  const cliente = $("cliente").value.trim().slice(0, 40);
+  const aviso = {
+    key: CONFIG.APP_KEY, categoria, producto, cliente, showroom: CONFIG.SHOWROOM,
+    hora: new Date().toISOString(),
+    id: (crypto.randomUUID?.() || String(Date.now() + Math.random()))
+  };
+  let ok = false;
+  try { ok = await post(aviso); } catch {}
+  fila.classList.remove("enviando");
+  if (!ok) encolar(aviso);
+  mostrar(ok, producto, cliente);
+}
+
+async function post(aviso) {
+  if (MODO_DEMO) { await new Promise(r => setTimeout(r, 400)); return true; }
+  if (!navigator.onLine) return false;
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    // text/plain evita la "preflight" CORS: Apps Script responde directo.
+    const r = await fetch(CONFIG.ENDPOINT, {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(aviso), redirect: "follow", signal: ctrl.signal
+    });
+    const data = await r.json().catch(() => ({}));
+    return r.ok && data.ok === true;
+  } finally { clearTimeout(t); }
+}
+
+/* ---------- Cola de reintentos si no hay señal ---------- */
+function leerCola() { try { return JSON.parse(localStorage.getItem(COLA_KEY)) || []; } catch { return []; } }
+function guardarCola(c) { localStorage.setItem(COLA_KEY, JSON.stringify(c)); actualizarEstado(); }
+function encolar(a) { const c = leerCola(); c.push(a); guardarCola(c); }
+let reintentando = false;
+async function reintentar() {
+  if (reintentando || MODO_DEMO || !navigator.onLine) return;
+  const c = leerCola(); if (!c.length) return;
+  reintentando = true;
+  const limite = Date.now() - 60 * 60 * 1000;
+  const quedan = [];
+  for (const a of c) {
+    if (new Date(a.hora).getTime() < limite) continue;
+    let ok = false;
+    try { ok = await post({ ...a, reintento: true }); } catch {}
+    if (!ok) quedan.push(a);
+  }
+  guardarCola(quedan);
+  reintentando = false;
+}
+setInterval(reintentar, 20000);
+addEventListener("online", () => { actualizarEstado(); reintentar(); });
+addEventListener("offline", actualizarEstado);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) reintentar(); });
+
+function actualizarEstado() {
+  const e = $("estado"), n = leerCola().length;
+  e.className = "estado" + (MODO_DEMO ? " demo" : (!navigator.onLine || n ? " off" : ""));
+  e.querySelector("span").textContent =
+    MODO_DEMO ? "Demo" : !navigator.onLine ? "Sin conexión" : n ? `${n} pendiente${n > 1 ? "s" : ""}` : "En línea";
+}
+
+/* ---------- Confirmación y reinicio ---------- */
+function mostrar(ok, producto, cliente) {
+  $("capaIco").textContent = ok ? "✅" : "⚠️";
+  $("capaTitulo").textContent = ok ? "Aviso enviado a servicio" : "Sin conexión";
+  $("capaDetalle").textContent = ok
+    ? producto + (cliente ? " · " + cliente : "")
+    : "Guardamos el pedido de " + producto + ". Se enviará solo cuando vuelva la señal.";
+  const seg = ok ? CONFIG.REINICIO_SEG : CONFIG.REINICIO_SEG + 1;
+  const capa = $("capa");
+  capa.style.setProperty("--dur", seg + "s");
+  capa.classList.remove("ver"); void capa.offsetWidth; capa.classList.add("ver");
+  clearTimeout(temporizador);
+  temporizador = setTimeout(reiniciar, seg * 1000);
+}
+function reiniciar() {
+  clearTimeout(temporizador);
+  $("capa").classList.remove("ver");
+  $("cliente").value = ""; $("campo").classList.remove("lleno");
+  setFilas(true); ocupado = false;
+  scrollTo({ top: 0, behavior: "smooth" });
+}
+$("capa").addEventListener("click", reiniciar);
+
+function setFilas(on) { carta.querySelectorAll("button").forEach(b => b.disabled = !on); }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+
+$("cliente").addEventListener("input", e => $("campo").classList.toggle("lleno", !!e.target.value));
+$("cliente").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+$("borrar").addEventListener("click", () => { $("cliente").value = ""; $("campo").classList.remove("lleno"); $("cliente").focus(); });
+addEventListener("scroll", () => $("barraSup").classList.toggle("borde", scrollY > 8), { passive: true });
+actualizarEstado();
+reintentar();
+</script>
+</body>
+</html>
